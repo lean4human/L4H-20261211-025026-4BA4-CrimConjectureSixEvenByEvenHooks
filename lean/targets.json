@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-025026-4BA4-CrimConjectureSixEvenByEvenHooks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer partition $\\lambda$, including the empty partition, Conjecture 6 asserts that its Conway pair in CRIM is $(0,1)$ if and only if $\\lambda$ is an even-by-even hook. Equivalently, the asserted equivalence for each $\\lambda$ is\n\n$$\n\\operatorname{CP}(\\lambda)=(0,1)\n\\quad\\Longleftrightarrow\\quad\n\\exists\\, r,c\\in\\mathbb{Z}_{>0}\\ \\text{both even such that}\\\n\\lambda=[c,\\underbrace{1,\\ldots,1}_{r-1}].\n$$\n\nThe printed conjecture has a counterexample at the empty partition. The proof of Theorem 17 gives $\\operatorname{CP}([\\,])=(0,1)$, and every hook has at least one cell. Theorem 19 establishes the equivalence on the family of hooks.",
+          "title": "Even-by-even hooks and Conway pairs in CRIM (Conjecture 6)",
+          "value": "The conjecture asks whether one fixed pair of normal and misère Grundy values characterizes hooks with both dimensions even among all CRIM partitions."
+        },
+        "zh": {
+          "statement": "猜想 6 断言，对每个整数分拆 $\\lambda$（包括空分拆），其在 CRIM 中的康威对为 $(0,1)$，当且仅当 $\\lambda$ 是双偶钩形。也就是说，对每个 $\\lambda$，原猜想断言下式成立。\n\n$$\n\\operatorname{CP}(\\lambda)=(0,1)\n\\quad\\Longleftrightarrow\\quad\n\\exists\\, r,c\\in\\mathbb{Z}_{>0},\\quad\nr,c\\text{ 均为偶数且 }\\lambda=[c,\\underbrace{1,\\ldots,1}_{r-1}].\n$$\n\n空分拆是原印猜想的反例。定理 17 的证明给出 $\\operatorname{CP}([\\,])=(0,1)$。每个钩形至少有一个格子。定理 19 已在钩形族内证明该等价关系。",
+          "title": "CRIM 中的双偶钩形与康威对（猜想 6）",
+          "value": "该猜想考察正常玩法和反常玩法的一组指定格兰迪值能否在所有 CRIM 分拆中刻画行数和列数均为偶数的钩形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ina Bašić",
+          "Eric Gottlieb",
+          "Matjaž Krnc"
+        ],
+        "locator": "Section 5, Conjecture 6, printed and PDF page 18 of arXiv:2606.16828v1.",
+        "path": "README.md",
+        "prior_credit": "Bašić, Gottlieb, and Krnc posed the conjecture. Their Theorem 19 establishes the hook case, their proof of Theorem 20 specifies the arm and leg convention, and their proof of Theorem 17 gives the terminal Conway pair used in the empty partition counterexample.",
+        "revision": "036f13fbe824bf27e27bdc34913f3e68927c0b37",
+        "sha256": "9ebabdd1d288b0a23b746a78a71b5d879cfdd5b24a6044aeb15ba02fb66f6313"
+      },
+      "state": "preparing",
+      "target_digest": "d3a89cc17e61f2bb6a002fdd2fab8c4632caf5537ff129d6e5e13ccc064660fe"
+    }
+  }
 }
