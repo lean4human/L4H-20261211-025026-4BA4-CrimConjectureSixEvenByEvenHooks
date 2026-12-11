@@ -24,6 +24,30 @@
           "value": "该猜想考察正常玩法和反常玩法的一组指定格兰迪值能否在所有 CRIM 分拆中刻画行数和列数均为偶数的钩形。"
         }
       },
+      "review": {
+        "boundary_cases": "The terminal position has the required Conway pair. Its row list is empty and fails the hook side, giving a counterexample to the printed biconditional.",
+        "correspondence": {
+          "conclusion": "The required Conway pair has normal value zero and misere value one exactly when the partition is a hook with both full dimensions even.",
+          "correspondence": "The Lean list gives the rows from longest to shortest. The move enumeration and coordinatewise recursion compute the authors’ pair, and explicit positive even dimensions specify the hook.",
+          "definitions": "Sections 2.1 to 2.3 and Section 3 define integer partitions, hooks, the Conway pair and both kinds of legal moves.",
+          "hypotheses": "The parts must be positive and weakly decreasing. The universal domain includes the empty list as the partition of zero.",
+          "reviewer": "site-review-QLqVUh6S67pIYwiVQCWoEwiM2K191ms91l86A6fkOZA",
+          "scope": "This is the full printed Conjecture 6. The separate Question 4 concerns the opposite ordered pair, and Theorem 19 handles the hook family.",
+          "source_statement": "Conjecture 6 in Section 5, printed and PDF page 18, asserts a biconditional for an arbitrary partition in CRIM."
+        },
+        "dependencies": "The target uses basic Mathlib types and list operations. The paper supplies the game rules and terminal convention. The cell count bounds every legal branch of the recursion.",
+        "domains": "Rows are finite lists with positive natural number entries in weakly decreasing order. The bound dimensions are positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "a9bd72895a10b8094fdfc69aedb56bf3db532c08bb580af9cdbd9f73172f4a6e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "469816177be5a4d6e4e3447ab0b63c8f2d977927af11b1cc91c7525293ecff21"
+        },
+        "nonvacuity": "The domain includes the empty partition and the hook with two rows and two columns. The latter satisfies both sides by Theorem 19.",
+        "preparer": "site-publication-036f13fbe824bf27e27bdc34913f3e68927c0b37",
+        "reviewer": "site-review-QLqVUh6S67pIYwiVQCWoEwiM2K191ms91l86A6fkOZA",
+        "source_sha256": "9ebabdd1d288b0a23b746a78a71b5d879cfdd5b24a6044aeb15ba02fb66f6313",
+        "target_digest": "d3a89cc17e61f2bb6a002fdd2fab8c4632caf5537ff129d6e5e13ccc064660fe"
+      },
       "source": {
         "authors": [
           "Ina Bašić",
@@ -36,7 +60,7 @@
         "revision": "036f13fbe824bf27e27bdc34913f3e68927c0b37",
         "sha256": "9ebabdd1d288b0a23b746a78a71b5d879cfdd5b24a6044aeb15ba02fb66f6313"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d3a89cc17e61f2bb6a002fdd2fab8c4632caf5537ff129d6e5e13ccc064660fe"
     }
   }
