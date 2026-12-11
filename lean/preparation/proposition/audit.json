@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list satisfies both guards and has sum zero. The paper expressly includes it as the unique partition of zero.",
+      "clause": "partition-domain",
+      "conclusion": "The entire equivalence follows both domain guards, so the same admissible partition is tested for its Conway pair and hook shape.",
+      "definitions": "The pairwise condition says every earlier entry is at least every later entry. The positivity condition makes every entry an admissible part.",
+      "dependencies": "The representation uses only finite lists, natural numbers and their order. It requires no extension of the definition in Section 2.1.",
+      "hypotheses": "Both conditions apply to the entire row list. A finite list satisfying these conditions is exactly a partition of the sum of its entries.",
+      "nonvacuity": "The empty list and the list with parts two and one both satisfy the guards, so the domain contains terminal and nonterminal examples.",
+      "quantifiers": "The outer universal binder ranges over finite lists of natural numbers. The two implications restrict the claim to every integer partition.",
+      "scope_and_credit": "The authors define partitions in Section 2.1 on page 4. Their own general partition definition controls the domain of Conjecture 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition supplies no row indices. Deleting the only row of a single-row diagram yields the empty list.",
+      "clause": "row-move",
+      "conclusion": "The computed row successors coincide with the row deletion successors in Section 3 and occur in the option list used by the recurrence.",
+      "definitions": "Taking the entries before an index and appending the entries strictly after it deletes exactly the chosen row and closes the gap.",
+      "dependencies": "This enumeration depends on list length, take, drop and concatenation. The deleted positive length strictly lowers the number of cells.",
+      "hypotheses": "The starting rows are positive and in weakly decreasing order. Deleting one entry leaves the resulting rows positive and in the same order.",
+      "nonvacuity": "The partition with parts two and one permits deletion of either row and produces the two distinct rows of lengths one and two.",
+      "quantifiers": "Every zero-based row index strictly below the list length is enumerated, corresponding to every allowed one-based row index in the paper.",
+      "scope_and_credit": "The row component of the authors’ CRIM move is stated in Section 3 on page 8. The next clause accounts for its column component.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty diagram has no column indices. Removing the only column of a one-column diagram deletes every cell and yields the empty list.",
+      "clause": "column-move",
+      "conclusion": "Removing one cell from each row crossing the column gives the row lengths obtained by conjugating, deleting the chosen row and conjugating back.",
+      "definitions": "A row crosses the chosen column exactly when its length exceeds the column index. Each crossing row loses one cell and empty rows are erased.",
+      "dependencies": "The test uses the first row as the width and depends on the domain ordering. Each enumerated column has a cell, so each option has fewer cells.",
+      "hypotheses": "Weak decrease makes the affected rows an initial segment. The map preserves weak decrease at its boundary and filtering leaves positive rows.",
+      "nonvacuity": "A diagram with parts two and one has two column choices. Deleting them yields, respectively, a single cell and a column of two cells.",
+      "quantifiers": "Every zero-based column index below the first row length is enumerated. A weakly decreasing row list has precisely that many columns.",
+      "scope_and_credit": "The conjugation description comes from Section 3 on page 8. The direct computation encodes the same arbitrary-column move.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sum zero on an admissible list forces the empty list. The base branch returns the stated terminal pair, as does the empty-list guard at positive fuel.",
+      "clause": "conway-values",
+      "conclusion": "The first mex is taken over first coordinates and the second over second coordinates. A terminal position has normal value zero and misere value one.",
+      "definitions": "The pair lists the normal Grundy value first and the misere Grundy value second. The fold selects the least absent candidate up through the number of options.",
+      "dependencies": "A list of option values of length m cannot contain all of the first m plus one natural numbers. Duplicate outcomes leave the set of absent candidates unchanged.",
+      "hypotheses": "Every move removes at least one cell and preserves the partition domain. Starting the recursion with the row sum supplies enough fuel along every branch.",
+      "nonvacuity": "The empty partition realizes the base case. A diagram with one cell has moves to it, so the nonterminal mex case also occurs.",
+      "quantifiers": "For each nonempty partition the recurrence uses all enumerated one-move successors, computing the least missing integer in each coordinate separately.",
+      "scope_and_credit": "Section 2.3 on page 6 provides the definitions and their order. The proof of Theorem 17 on page 14 gives the exact terminal pair directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every hook list begins with an entry. The empty partition is excluded from the hook predicate. Row count one fails its parity condition.",
+      "clause": "even-hook",
+      "conclusion": "The conjunction requires the exact hook shape as well as evenness of both dimensions, so it characterizes the specified even-by-even hooks.",
+      "definitions": "A list with head c and r minus one singleton-length rows has exactly r rows and c columns. Both divisibility tests use those full dimensions.",
+      "dependencies": "List replication encodes the repeated parts from the source. The arithmetic remainder tests encode ordinary evenness on the two positive counts.",
+      "hypotheses": "Positive row count makes the natural subtraction agree with integer subtraction. Positive column count ensures the head is an admissible part.",
+      "nonvacuity": "The two-row two-column hook with parts two and one satisfies the predicate. Theorem 19 explicitly gives that shape the requested Conway pair.",
+      "quantifiers": "The hook side existentially binds row count and column count as natural numbers, then explicitly requires both counts to be positive.",
+      "scope_and_credit": "Section 2.2 defines the hook, and the proof of Theorem 20 calls the full counts the leg and arm. Theorem 19 treats positive-dimensional hooks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition has the ordered pair but cannot equal a list with a head. It falsifies the left-to-right direction of the universal biconditional.",
+      "clause": "conjecture-equivalence",
+      "conclusion": "The Lean biconditional has the same two directions as the printed conjecture. The admission target is the authors’ assertion in its original polarity.",
+      "definitions": "The left side computes the normal and misere values with the rules of CRIM. The right side states the positive even hook condition on the same position.",
+      "dependencies": "The definitions are included directly in the frozen proposition. The boundary counterexample follows from the explicit terminal rule and hook shape.",
+      "hypotheses": "Weak decrease and positivity of the parts are the domain hypotheses. The printed conjecture supplies no additional nonemptiness or hook hypothesis.",
+      "nonvacuity": "The two-row two-column hook satisfies both sides. Together with the empty position it shows that the target tests distinct outcomes within its domain.",
+      "quantifiers": "The outer universal binder covers each partition. On the right of the biconditional alone there are existential witnesses for the dimensions.",
+      "scope_and_credit": "Bašić, Gottlieb and Krnc pose Conjecture 6 in Section 5 on page 18. Their Theorem 19 proves the equivalence in the hook family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "469816177be5a4d6e4e3447ab0b63c8f2d977927af11b1cc91c7525293ecff21",
+  "repository": "lean4human/L4H-20261211-025026-4BA4-CrimConjectureSixEvenByEvenHooks",
+  "reviewer_operation": "site-review-QLqVUh6S67pIYwiVQCWoEwiM2K191ms91l86A6fkOZA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the full printed Conjecture 6 and makes its partition, CRIM move, Conway pair and even hook definitions explicit. The Lean target retains every partition, both coordinates in their published order, and both directions of the claimed equivalence. The empty partition is in the printed domain and gives the counterexample recorded in the manuscript. Theorem 19 supplies the original authors’ result on the hook family.",
+  "source_digest": "9ebabdd1d288b0a23b746a78a71b5d879cfdd5b24a6044aeb15ba02fb66f6313",
+  "target_id": "proposition"
+}
