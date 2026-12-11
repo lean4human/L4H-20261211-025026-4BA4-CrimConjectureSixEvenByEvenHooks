@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A partition is a finite weakly decreasing list of positive integers, with the empty list representing the partition of zero.",
+      "id": "partition-domain",
+      "lean_fragment": "∀ rows : List Nat,\n    rows.Pairwise (fun a b => b ≤ a) →\n    (∀ n ∈ rows, 0 < n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In CRIM, a move deletes any one row or any one column of the Young diagram and closes the gap.",
+      "id": "row-move",
+      "lean_fragment": "let rowMoves := (List.range rows.length).map fun rowIndex =>\n      rows.take rowIndex ++ rows.drop (rowIndex + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A column move can also be described by conjugating the partition, deleting a row, and conjugating back.",
+      "id": "column-move",
+      "lean_fragment": "let columnMoves := (List.range (rows.headD 0)).map fun columnIndex =>\n      (rows.map fun row => if columnIndex < row then row - 1 else row).filter\n        (fun row => decide (0 < row))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Conway pair is $(G(\\lambda),G^{-}(\\lambda))$, with the normal-play value first and the misère value second. On a nonterminal position each coordinate is the least nonnegative integer missing from the corresponding option values. The terminal position is the empty partition, with normal-play value $0$ and misère value $1$.",
+      "id": "conway-values",
+      "lean_fragment": "let mex (values : List Nat) : Nat :=\n    (List.range (values.length + 1)).foldr\n      (fun candidate least => if values.contains candidate then least else candidate)\n      (values.length + 1)\n  -- Each legal move removes at least one cell, so the cell count supplies enough fuel.\n  let conway : Nat → List Nat → Nat × Nat :=\n    Nat.rec (motive := fun _ => List Nat → Nat × Nat)\n      (fun _ => (0, 1))\n      (fun _ previous rows =>\n        if rows.isEmpty then (0, 1)\n        else\n          let options := (moves rows).map previous\n          (mex (options.map Prod.fst), mex (options.map Prod.snd)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The hook with $r$ rows and $c$ columns has first part $c$ followed by $r-1$ parts equal to one. The evenness in the conjecture concerns the full row and column counts, including the corner cell.",
+      "id": "even-hook",
+      "lean_fragment": "∃ r c : Nat,\n        0 < r ∧ 0 < c ∧ r % 2 = 0 ∧ c % 2 = 0 ∧\n          rows = c :: List.replicate (r - 1) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer partition $\\lambda$, including the empty partition, Conjecture 6 asserts that its Conway pair in CRIM is $(0,1)$ if and only if $\\lambda$ is an even-by-even hook.",
+      "id": "conjecture-equivalence",
+      "lean_fragment": "conway rows.sum rows = (0, 1) ↔\n      ∃ r c : Nat,\n        0 < r ∧ 0 < c ∧ r % 2 = 0 ∧ c % 2 = 0 ∧\n          rows = c :: List.replicate (r - 1) 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-036f13fbe824bf27e27bdc34913f3e68927c0b37",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the printed equivalence over every integer partition. The empty partition gives a counterexample because its normal value is zero, its misere value is one, and it has no cells.",
+      "credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc posed Conjecture Six. Their Theorem Nineteen covers positive-dimensional hooks. The proof of their Theorem Seventeen records the terminal values.",
+      "motivation": "The authors ask whether the same pair of normal and misere Grundy values that singles out hooks of even height and width within the hook family characterizes them among all CRIM positions.",
+      "statement": "For every integer partition $\\lambda$, including the empty partition, Conjecture 6 asserts that its Conway pair in CRIM is $(0,1)$ if and only if $\\lambda$ is an even-by-even hook. Equivalently, the asserted equivalence for each $\\lambda$ is\n\n$$\n\\operatorname{CP}(\\lambda)=(0,1)\n\\quad\\Longleftrightarrow\\quad\n\\exists\\, r,c\\in\\mathbb{Z}_{>0}\\ \\text{both even such that}\\\n\\lambda=[c,\\underbrace{1,\\ldots,1}_{r-1}].\n$$\n\nThe printed conjecture has a counterexample at the empty partition. The proof of Theorem 17 gives $\\operatorname{CP}([\\,])=(0,1)$, and every hook has at least one cell. Theorem 19 establishes the equivalence on the family of hooks.",
+      "title": "Even-by-even hooks and Conway pairs in CRIM (Conjecture 6)"
+    },
+    "zh": {
+      "contribution": "形式化目标保留原文对所有整数分拆断言的双向等价。空分拆的正常玩法值为零，反常玩法值为一，却没有任何格子，因此构成反例。",
+      "credit": "猜想六由 Ina Bašić、Eric Gottlieb 和 Matjaž Krnc 提出。三位作者在定理十九中处理了行列数均为正的钩形，并在定理十七的证明中写明空分拆的两个终止值。",
+      "motivation": "作者发现正常玩法格兰迪值为零、反常玩法格兰迪值为一的局面在钩形中恰好行列数均为偶数，进而问这对数值能否在所有 CRIM 局面中刻画双偶钩形。",
+      "statement": "猜想 6 断言，对每个整数分拆 $\\lambda$（包括空分拆），其在 CRIM 中的康威对为 $(0,1)$，当且仅当 $\\lambda$ 是双偶钩形。也就是说，对每个 $\\lambda$，原猜想断言下式成立。\n\n$$\n\\operatorname{CP}(\\lambda)=(0,1)\n\\quad\\Longleftrightarrow\\quad\n\\exists\\, r,c\\in\\mathbb{Z}_{>0},\\quad\nr,c\\text{ 均为偶数且 }\\lambda=[c,\\underbrace{1,\\ldots,1}_{r-1}].\n$$\n\n空分拆是原印猜想的反例。定理 17 的证明给出 $\\operatorname{CP}([\\,])=(0,1)$。每个钩形至少有一个格子。定理 19 已在钩形族内证明该等价关系。",
+      "title": "CRIM 中的双偶钩形与康威对（猜想 6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-025026-4BA4-CrimConjectureSixEvenByEvenHooks",
+  "review_scope": {
+    "boundary_cases": "The terminal position has the required Conway pair. Its row list is empty and fails the hook side, giving a counterexample to the printed biconditional.",
+    "correspondence": {
+      "conclusion": "The required Conway pair has normal value zero and misere value one exactly when the partition is a hook with both full dimensions even.",
+      "correspondence": "The Lean list gives the rows from longest to shortest. The move enumeration and coordinatewise recursion compute the authors’ pair, and explicit positive even dimensions specify the hook.",
+      "definitions": "Sections 2.1 to 2.3 and Section 3 define integer partitions, hooks, the Conway pair and both kinds of legal moves.",
+      "hypotheses": "The parts must be positive and weakly decreasing. The universal domain includes the empty list as the partition of zero.",
+      "reviewer": "site-review-QLqVUh6S67pIYwiVQCWoEwiM2K191ms91l86A6fkOZA",
+      "scope": "This is the full printed Conjecture 6. The separate Question 4 concerns the opposite ordered pair, and Theorem 19 handles the hook family.",
+      "source_statement": "Conjecture 6 in Section 5, printed and PDF page 18, asserts a biconditional for an arbitrary partition in CRIM."
+    },
+    "dependencies": "The target uses basic Mathlib types and list operations. The paper supplies the game rules and terminal convention. The cell count bounds every legal branch of the recursion.",
+    "domains": "Rows are finite lists with positive natural number entries in weakly decreasing order. The bound dimensions are positive natural numbers.",
+    "nonvacuity": "The domain includes the empty partition and the hook with two rows and two columns. The latter satisfies both sides by Theorem 19.",
+    "preparer": "site-publication-036f13fbe824bf27e27bdc34913f3e68927c0b37",
+    "reviewer": "site-review-QLqVUh6S67pIYwiVQCWoEwiM2K191ms91l86A6fkOZA",
+    "source_sha256": "9ebabdd1d288b0a23b746a78a71b5d879cfdd5b24a6044aeb15ba02fb66f6313",
+    "target_digest": "d3a89cc17e61f2bb6a002fdd2fab8c4632caf5537ff129d6e5e13ccc064660fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ina Bašić",
+      "Eric Gottlieb",
+      "Matjaž Krnc"
+    ],
+    "locator": "Section 5, Conjecture 6, printed and PDF page 18 of arXiv:2606.16828v1.",
+    "path": "README.md",
+    "prior_credit": "Bašić, Gottlieb, and Krnc posed the conjecture. Their Theorem 19 establishes the hook case, their proof of Theorem 20 specifies the arm and leg convention, and their proof of Theorem 17 gives the terminal Conway pair used in the empty partition counterexample.",
+    "revision": "036f13fbe824bf27e27bdc34913f3e68927c0b37",
+    "sha256": "9ebabdd1d288b0a23b746a78a71b5d879cfdd5b24a6044aeb15ba02fb66f6313"
+  },
+  "source_digest": "9ebabdd1d288b0a23b746a78a71b5d879cfdd5b24a6044aeb15ba02fb66f6313",
+  "sources": {
+    "README.md": {
+      "sha256": "9ebabdd1d288b0a23b746a78a71b5d879cfdd5b24a6044aeb15ba02fb66f6313"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let moves (rows : List Nat) : List (List Nat) :=\n    let rowMoves := (List.range rows.length).map fun rowIndex =>\n      rows.take rowIndex ++ rows.drop (rowIndex + 1)\n    let columnMoves := (List.range (rows.headD 0)).map fun columnIndex =>\n      (rows.map fun row => if columnIndex < row then row - 1 else row).filter\n        (fun row => decide (0 < row))\n    rowMoves ++ columnMoves\n  let mex (values : List Nat) : Nat :=\n    (List.range (values.length + 1)).foldr\n      (fun candidate least => if values.contains candidate then least else candidate)\n      (values.length + 1)\n  -- Each legal move removes at least one cell, so the cell count supplies enough fuel.\n  let conway : Nat → List Nat → Nat × Nat :=\n    Nat.rec (motive := fun _ => List Nat → Nat × Nat)\n      (fun _ => (0, 1))\n      (fun _ previous rows =>\n        if rows.isEmpty then (0, 1)\n        else\n          let options := (moves rows).map previous\n          (mex (options.map Prod.fst), mex (options.map Prod.snd)))\n  ∀ rows : List Nat,\n    rows.Pairwise (fun a b => b ≤ a) →\n    (∀ n ∈ rows, 0 < n) →\n    (conway rows.sum rows = (0, 1) ↔\n      ∃ r c : Nat,\n        0 < r ∧ 0 < c ∧ r % 2 = 0 ∧ c % 2 = 0 ∧\n          rows = c :: List.replicate (r - 1) 1)\n",
+    "state": "preparing",
+    "target_digest": "d3a89cc17e61f2bb6a002fdd2fab8c4632caf5537ff129d6e5e13ccc064660fe"
+  },
+  "target_id": "proposition"
+}
